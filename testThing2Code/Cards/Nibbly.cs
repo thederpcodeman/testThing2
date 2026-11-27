@@ -29,7 +29,7 @@ public class Nibbly() : testThing2Card(0,
     {
         get
         {
-            return (IEnumerable<DynamicVar>) new List<DynamicVar>([(DynamicVar) new IntVar("Threshold", 50M), new PowerVar<DoomPower>(50M)]);
+            return (IEnumerable<DynamicVar>) new List<DynamicVar>([(DynamicVar) new IntVar("Threshold", 50M), new PowerVar<DoomPower>(999M), new MaxHpVar(4M)]);
         }
     }
 
@@ -39,13 +39,13 @@ public class Nibbly() : testThing2Card(0,
         if (!cardPlay.Target.IsAlive || cardPlay.Target.CurrentHp > DynamicVars["Threshold"].IntValue)
             return;
         
-        await PowerCmd.Apply<DoomPower>(choiceContext, cardPlay.Target, DynamicVars.Doom.BaseValue,
-            Owner.Creature, (CardModel) this);
         await DoomPower.DoomKill([cardPlay.Target]);
+        await CreatureCmd.GainMaxHp(Owner.Creature, (Decimal) DynamicVars.MaxHp.IntValue);
         
     }
     protected override void OnUpgrade()
     {
-
+        DynamicVars["Threshold"].UpgradeValueBy(5M);
+        DynamicVars.MaxHp.UpgradeValueBy(1M);
     }
 }
