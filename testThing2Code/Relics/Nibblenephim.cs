@@ -17,12 +17,7 @@ public class Nibblenephim() : testThing2Relic
 
     public override RelicRarity Rarity =>
         RelicRarity.Ancient;
-
-    protected override IEnumerable<IHoverTip> ExtraHoverTips
-    {
-        get => HoverTipFactory.FromCardWithCardHoverTips<YourEternalRewardCard>();
-    }
-
+    
     public override List<(string, string)> Localization => new PowerLoc(
         "Nibblenephim",
         "[pink]He Who Feasts in the Dark.[/pink]",
@@ -35,7 +30,7 @@ public class Nibblenephim() : testThing2Relic
         // ISSUE: object of a compiler-generated type is created
         CardCmd.PreviewCardPileAdd(
             (IReadOnlyList<CardPileAddResult>)new List<CardPileAddResult>([
-                await CardPileCmd.Add((CardModel)Owner.RunState.CreateCard<YourEternalRewardCard>(Owner), PileType.Deck)
+                await CardPileCmd.Add((CardModel)Owner.RunState.CreateCard<Nibbly>(Owner), PileType.Deck)
             ]), 2f);
     }
 }

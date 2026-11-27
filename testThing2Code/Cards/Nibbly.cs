@@ -1,8 +1,11 @@
 ﻿using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
+using MegaCrit.Sts2.Core.Models.Powers;
 using testThing2.testThing2Code.Cards;
 
 namespace testThing2.testThing2Code.Cards;
@@ -11,9 +14,8 @@ namespace testThing2.testThing2Code.Cards;
 [Pool(typeof(ColorlessCardPool))]
 public class Nibbly() : testThing2Card(0,
     CardType.Skill, CardRarity.Ancient,
-    TargetType.None)
+    TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [];
     
     public override IEnumerable<CardKeyword> CanonicalKeywords
     {
@@ -23,13 +25,25 @@ public class Nibbly() : testThing2Card(0,
         }
     }
 
-    protected override async Task OnPlay(
-        PlayerChoiceContext choiceContext,
-        CardPlay play)
+    protected override IEnumerable<DynamicVar> CanonicalVars
     {
-        
+        get
+        {
+            return (IEnumerable<DynamicVar>) new List<DynamicVar>([(DynamicVar) new IntVar("Threshold", 50M), new PowerVar<DoomPower>(50M)]);
+        }
     }
 
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        ArgumentNullException.ThrowIfNull((object) cardPlay.Target, "cardPlay.Target");
+        if (!cardPlay.Target.IsAlive || cardPlay.Target.CurrentHp > DynamicVars["Threshold"].IntValue)
+            return;
+        
+        await PowerCmd.Apply<DoomPower>(choiceContext, cardPlay.Target, DynamicVars.Doom.BaseValue,
+            Owner.Creature, (CardModel) this);
+        await DoomPower.DoomKill([cardPlay.Target]);
+        
+    }
     protected override void OnUpgrade()
     {
 
