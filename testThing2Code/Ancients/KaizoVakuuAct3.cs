@@ -68,7 +68,12 @@ public class KaizoVakuuAct3 : CustomAncientModel {
         pool.Add(RelicOption<YourEternalRewardRelic>());// From Kaizo Vakuu
         pool.Add(RelicOption<SixSeven>());              // From Kaizo Vakuu
         pool.Add(RelicOption<Fanfiction>());            // From Kaizo Vakuu
-        //pool.Add(RelicOption<FunnyHat>());// From Kaizo Vakuu
+        pool.Add(RelicOption<Pokotho>()); // Pokotho
+        pool.Add(RelicOption<Bliklotep>()); // Bliklotep
+        pool.Add(RelicOption<TnoyKaraxis>()); //T'noy Karaxis
+        pool.Add(RelicOption<Nibblenephim>()); // Nibblenephim
+        pool.Add(RelicOption<WaggogYwrath>()); //T Waggog Y'wrath
+        pool.Add(RelicOption<FunnyHat>());// From Kaizo Vakuu
         
         return pool;
     }
@@ -191,7 +196,7 @@ public class KaizoVakuuAct3 : CustomAncientModel {
         pool.Add(RelicOption<BlackestOmen>());          // From Kaizo Vakuu
         pool.Add(RelicOption<Diffusion>());             // From Kaizo Vakuu
         pool.Add(RelicOption<YourEternalRewardRelic>());// From Kaizo Vakuu
-        //pool.Add(RelicOption<FunnyHat>());// From Kaizo Vakuu
+        pool.Add(RelicOption<FunnyHat>());// From Kaizo Vakuu
         
         foreach (var option in pool)
         {
@@ -224,11 +229,11 @@ public class KaizoVakuuAct3 : CustomAncientModel {
     {
         List<EventOption> offerings = new List<EventOption>();
         
-        offerings.Add(RelicOption<Pokotho>()); //TODO REPLACE Pokotho
-        offerings.Add(RelicOption<Bliklotep>()); //TODO REPLACE Bliklotep
-        offerings.Add(RelicOption<TnoyKaraxis>()); //TODO REPLACE T'noy Karaxis
-        offerings.Add(RelicOption<Nibblenephim>()); //TODO REPLACE Nibblenephim
-        offerings.Add(RelicOption<WaggogYwrath>()); //TODO REPLACE Waggog Y'wrath
+        offerings.Add(RelicOption<Pokotho>()); // Pokotho
+        offerings.Add(RelicOption<Bliklotep>()); // Bliklotep
+        offerings.Add(RelicOption<TnoyKaraxis>()); // T'noy Karaxis
+        offerings.Add(RelicOption<Nibblenephim>()); // Nibblenephim
+        offerings.Add(RelicOption<WaggogYwrath>()); // Waggog Y'wrath
         
         return offerings;
     }

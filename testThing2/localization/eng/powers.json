@@ -6,5 +6,21 @@
   "TESTTHING2-VILLAINY_POWER.description": "Whenever you play a card, this creature gains [blue]{Amount}[/blue] [purple]Dazed[/purple].",
   "TESTTHING2-VILLAINY_POWER.remoteDescription": "Whenever [gold]{ApplierName}[/gold] plays a card, this creature gains [blue]{Amount}[/blue] [purple]Dazed[/purple].",
   "TESTTHING2-VILLAINY_POWER.smartDescription": "Whenever you play a card, this creature gains [blue]{Amount}[/blue] [purple]Dazed[/purple].",
-  "TESTTHING2-VILLAINY_POWER.title": "Villainy"
+  "TESTTHING2-VILLAINY_POWER.title": "Villainy",
+  "TESTTHING2-TIMELOOP.description": "[yellow] Trapped in the Bastard's Box [/yellow]",
+  "TESTTHING2-TIMELOOP.remoteDescription": "[yellow] Trapped in the Bastard's Box [/yellow]",
+  "TESTTHING2-TIMELOOP.smartDescription": "[yellow] Trapped in the Bastard's Box [/yellow]",
+  "TESTTHING2-TIMELOOP.title": "The Box",
+  "TESTTHING2-TIME_LEFT.description": "[yellow] Has 1 turn left [/yellow]",
+  "TESTTHING2-TIME_LEFT.remoteDescription": "[yellow] Has 1 turn left [/yellow]",
+  "TESTTHING2-TIME_LEFT.smartDescription": "[yellow] Has 1 turn left [/yellow]",
+  "TESTTHING2-TIME_LEFT.title": "Time Left",
+  "TESTTHING2-WIGGLY_DOLL.description": "[green]It's all I need\nand all I came for.\nIt's something I can't resist.\nA Principle I plan to die for.\nThat Toy is the last thing on my Christmas List![/green]",
+  "TESTTHING2-WIGGLY_DOLL.remoteDescription": "[green]It's all I need\nand all I came for.\nIt's something I can't resist.\nA Principle I plan to die for.\nThat Toy is the last thing on my Christmas List![/green]",
+  "TESTTHING2-WIGGLY_DOLL.smartDescription": "[green]It's all I need\nand all I came for.\nIt's something I can't resist.\nA Principle I plan to die for.\nThat Toy is the last thing on my Christmas List![/green]",
+  "TESTTHING2-WIGGLY_DOLL.title": "Despair",
+  "TESTTHING2-POKEY_SILENCE.description": "[blue]Deals {Amount}% less damage.\nReduced by 1 each time a card is played.[/blue]",
+  "TESTTHING2-POKEY_SILENCE.remoteDescription": "[blue]Deals {Amount}% less damage.\nReduced by 1 each time a card is played.[/blue]",
+  "TESTTHING2-POKEY_SILENCE.smartDescription": "[blue]Deals {Amount}% less damage.\nReduced by 1 each time a card is played.[/blue]",
+  "TESTTHING2-POKEY_SILENCE.title": "Silenced"
 }

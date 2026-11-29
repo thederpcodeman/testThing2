@@ -1,9 +1,12 @@
 ﻿using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.CardPools;
+using MegaCrit.Sts2.Core.Models.Powers;
 using testThing2.testThing2Code.Cards;
+using testThing2.testThing2Code.Powers;
 
 namespace testThing2.testThing2Code.Cards;
 
@@ -11,9 +14,15 @@ namespace testThing2.testThing2Code.Cards;
 [Pool(typeof(ColorlessCardPool))]
 public class Wiggly() : testThing2Card(0,
     CardType.Skill, CardRarity.Ancient,
-    TargetType.None)
+    TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [];
+    protected override IEnumerable<DynamicVar> CanonicalVars
+    {
+        get
+        {
+            return (IEnumerable<DynamicVar>) new List<DynamicVar>([(DynamicVar) new GoldVar(50)]);
+        }
+    }
     
     public override IEnumerable<CardKeyword> CanonicalKeywords
     {
@@ -27,11 +36,8 @@ public class Wiggly() : testThing2Card(0,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        
+        await PowerCmd.Apply<WigglyDoll>(choiceContext, Owner.Creature, DynamicVars.Gold.IntValue, null, this, false);
     }
 
-    protected override void OnUpgrade()
-    {
-
-    }
+    protected override void OnUpgrade() => this.DynamicVars.Gold.UpgradeValueBy(50M);
 }

@@ -31,12 +31,12 @@
   "TESTTHING2-GONK_DROID.title": "Gonk Droid",
   "TESTTHING2-POKEY.description": "[blue]Silence everyone but yourself.[/blue]",
   "TESTTHING2-POKEY.title": "Pokey",
-  "TESTTHING2-BLINKY.description": "[purple]Scry 3\npermanently increase this by 1.+\nDraw a card+[/pink]",
+  "TESTTHING2-BLINKY.description": "#[purple]Scry +Draw a card+ [/purple]",
   "TESTTHING2-BLINKY.title": "Blinky",
-  "TESTTHING2-TINKY.description": "[yellow]Take a +better +extra turn after this one, then no more.[/yellow]",
+  "TESTTHING2-TINKY.description": "#[yellow]Take a +better +extra turn after this one, then no more.[/yellow]",
   "TESTTHING2-TINKY.title": "Tinky",
   "TESTTHING2-NIBBLY.description": "#[pink]Consume an enemy with -50-+55+ or less hp and gain -4-+5+ Max HP[/pink]",
   "TESTTHING2-NIBBLY.title": "Nibbly",
-  "TESTTHING2-WIGGLY.description": "[green]Buy[/green] a Relic.",
+  "TESTTHING2-WIGGLY.description": "[green]The Best of All Fwendy Wends.[/green]",
   "TESTTHING2-WIGGLY.title": "Wiggly"
 }

@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Powers;
 using testThing2.testThing2Code.Cards;
+using testThing2.testThing2Code.Powers;
 
 namespace testThing2.testThing2Code.Cards;
 
@@ -32,6 +33,8 @@ public class Tinky() : testThing2Card(0,
         CardPlay play)
     {
         await PowerCmd.Apply<ExtraTurnPower>(choiceContext, Owner.Creature, 1M, Owner.Creature, this);
+        await PowerCmd.Apply<Timeloop>(choiceContext, Owner.Creature, 1M, Owner.Creature, this);
+        await PowerCmd.Apply<TimeLeft>(choiceContext, Owner.Creature, 1M, Owner.Creature, this);
         await PowerCmd.Apply<DemesnePower>(choiceContext, Owner.Creature, DynamicVars.Power<DemesnePower>().BaseValue, Owner.Creature, this);
     }
 

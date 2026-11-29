@@ -19,9 +19,9 @@ public class WaggogYwrath() : testThing2Relic
         RelicRarity.Ancient;
 
     public override List<(string, string)> Localization => new PowerLoc(
-        "Your Reward",
-        "Add [gold]Your Eternal Reward[/gold] to your [gold]Deck[/gold].",
-        "Add [gold]Your Eternal Reward[/gold] to your [gold]Deck[/gold].");
+        "Waggog Y'Wrath",
+        "[green]The Lord in Black.[/green]",
+        "[green]The Lord in Black.[/green]");
 
     public override bool HasUponPickupEffect => true;
 
