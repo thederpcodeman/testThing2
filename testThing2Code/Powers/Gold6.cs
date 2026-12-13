@@ -2,6 +2,7 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using testThing2.testThing2Code.Powers;
 
 namespace testThing2.testThing2Code.Powers;
@@ -14,9 +15,14 @@ public class Gold6() : testThing2Power
     public override PowerStackType StackType =>
         PowerStackType.Single;
 
-    public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants,
-        ICombatState combatState)
+    public override async Task AfterSideTurnEnd(
+        PlayerChoiceContext choiceContext,
+        CombatSide side,
+        IEnumerable<Creature> participants)
     {
+        
+        if (side == CombatSide.Enemy)
+            return;
         await PowerCmd.Remove<Gold6>(Owner);
     }
 }

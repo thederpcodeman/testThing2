@@ -33,9 +33,13 @@ public class TwinDice() : testThing2Relic
         RelicRarity.Ancient; 
     
     
-    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    public override async Task AfterPlayerTurnStartLate(PlayerChoiceContext choiceContext, Player player)
     {
-        Random rand = new Random();
+        if (player != Owner)
+        {
+            return;
+        }
+        
 
         List<int> gold = new List<int>();
         gold.Add(1);
@@ -61,9 +65,9 @@ public class TwinDice() : testThing2Relic
         cursed.Add(9);
         cursed.Add(10);
         
-        int goldRoll =  gold[rand.Next(gold.Count)];
+        int goldRoll =  gold[Owner.PlayerRng.Transformations.NextInt(gold.Count)];
         gold.Remove(goldRoll);
-        int cursedRoll =  cursed[rand.Next(cursed.Count)];
+        int cursedRoll =  cursed[Owner.PlayerRng.Transformations.NextInt(cursed.Count)];
         cursed.Remove(cursedRoll);
         
         await TriggerRoll(choiceContext, goldRoll, cursedRoll);
@@ -73,8 +77,8 @@ public class TwinDice() : testThing2Relic
             Flash();
             await PowerCmd.Apply<Doubles>(choiceContext, Owner.Creature, 1M, null, null);
             
-            goldRoll =  gold[rand.Next(gold.Count)];
-            cursedRoll =  cursed[rand.Next(cursed.Count)];
+            goldRoll =  gold[Owner.PlayerRng.Transformations.NextInt(gold.Count)];
+            cursedRoll =  cursed[Owner.PlayerRng.Transformations.NextInt(cursed.Count)];
         
             await TriggerRoll(choiceContext, goldRoll, cursedRoll);
         }
