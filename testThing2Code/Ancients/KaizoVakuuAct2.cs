@@ -67,9 +67,7 @@ public class KaizoVakuuAct2 : CustomAncientModel {
         pool.Add(RelicOption<VoidVial>());              // From Kaizo Vakuu
         pool.Add(RelicOption<CursedBlade>());           // From Kaizo Vakuu
         pool.Add(RelicOption<UncountablyInfiniteBlades>());     // From Kaizo Vakuu
-        pool.Add(RelicOption<EyeOfStars>());            // From Kaizo Vakuu
         pool.Add(RelicOption<BlackestOmen>());          // From Kaizo Vakuu
-        pool.Add(RelicOption<Diffusion>());             // From Kaizo Vakuu
         pool.Add(RelicOption<VillainyRelicIronclad>()); // From Kaizo Vakuu
         pool.Add(RelicOption<VillainyRelicSilent>());   // From Kaizo Vakuu
         pool.Add(RelicOption<VillainyRelicRegent>());   // From Kaizo Vakuu
@@ -80,7 +78,8 @@ public class KaizoVakuuAct2 : CustomAncientModel {
         pool.Add(RelicOption<YourEternalRewardRelic>());// From Kaizo Vakuu
         pool.Add(RelicOption<SixSeven>());              // From Kaizo Vakuu
         pool.Add(RelicOption<Fanfiction>());            // From Kaizo Vakuu
-        //pool.Add(RelicOption<FunnyHat>());// From Kaizo Vakuu
+        pool.Add(RelicOption<FunnyHat>());// From Kaizo Vakuu
+        pool.Add(RelicOption<TheBlackBook>());
         
         
         return pool;
@@ -152,6 +151,7 @@ public class KaizoVakuuAct2 : CustomAncientModel {
         pool.Add(RelicOption<NeowsBones>());            // From Neow
         pool.Add(RelicOption<SixSeven>());              // From Kaizo Vakuu
         pool.Add(RelicOption<Fanfiction>());            // From Kaizo Vakuu
+        pool.Add(RelicOption<TheBlackBook>());            // From Kaizo Vakuu
         return pool;
     }
     protected List<EventOption> VillainyPool()
@@ -175,11 +175,9 @@ public class KaizoVakuuAct2 : CustomAncientModel {
         
         pool.Add(RelicOption<CursedBlade>());           // From Kaizo Vakuu
         pool.Add(RelicOption<UncountablyInfiniteBlades>());     // From Kaizo Vakuu
-        pool.Add(RelicOption<EyeOfStars>());            // From Kaizo Vakuu
         pool.Add(RelicOption<BlackestOmen>());          // From Kaizo Vakuu
-        pool.Add(RelicOption<Diffusion>());             // From Kaizo Vakuu
         pool.Add(RelicOption<YourEternalRewardRelic>());// From Kaizo Vakuu
-        //pool.Add(RelicOption<FunnyHat>());// From Kaizo Vakuu
+        pool.Add(RelicOption<FunnyHat>());  // From Kaizo Vakuu
         List<EventOption> mainOptions = this.MainPool().ToList<EventOption>();
         List<EventOption> villainyOptions = this.VillainyPool().ToList<EventOption>();
         List<EventOption> validVillainyOptions = new List<EventOption>();
