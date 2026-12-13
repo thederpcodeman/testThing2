@@ -23,7 +23,7 @@ public class Gold10() : testThing2Power
         IEnumerable<Creature> participants)
     {
         
-        if (side == CombatSide.Enemy)
+        if (side != CombatSide.Enemy)
             return;
         await PowerCmd.Remove<Gold10>(Owner);
     }

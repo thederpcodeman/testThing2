@@ -21,7 +21,7 @@ public class Cursed8() : testThing2Power
         IEnumerable<Creature> participants)
     {
         
-        if (side == CombatSide.Enemy)
+        if (side != CombatSide.Enemy)
             return;
         await PowerCmd.Remove<Cursed8>(Owner);
     }
