@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
+using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Models.Events;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Nodes;
@@ -80,6 +81,7 @@ public class KaizoVakuuAct2 : CustomAncientModel {
         pool.Add(RelicOption<Fanfiction>());            // From Kaizo Vakuu
         pool.Add(RelicOption<FunnyHat>());// From Kaizo Vakuu
         pool.Add(RelicOption<TheBlackBook>());
+        pool.Add(RelicOption<TwinDice>());
         
         
         return pool;
@@ -102,7 +104,10 @@ public class KaizoVakuuAct2 : CustomAncientModel {
     protected override IReadOnlyList<EventOption> GenerateInitialOptions()
     {
         List<EventOption> offerings = new List<EventOption>();
-        List<EventOption> finalOptions = OptionalPool();
+        List<EventOption> finalOptions = new List<EventOption>();
+        
+        finalOptions.AddRange(MainPool());
+        finalOptions.Add(VillainyPool());
         
         finalOptions.UnstableShuffle<EventOption>(this.Rng);
         if (Rng.NextInt(0, 10) == 0)
@@ -152,57 +157,53 @@ public class KaizoVakuuAct2 : CustomAncientModel {
         pool.Add(RelicOption<SixSeven>());              // From Kaizo Vakuu
         pool.Add(RelicOption<Fanfiction>());            // From Kaizo Vakuu
         pool.Add(RelicOption<TheBlackBook>());            // From Kaizo Vakuu
-        return pool;
-    }
-    protected List<EventOption> VillainyPool()
-    {
-        List<EventOption> pool = new List<EventOption>();
-    
-        pool.Add(RelicOption<VillainyRelicIronclad>()); // From Kaizo Vakuu
-        pool.Add(RelicOption<VillainyRelicSilent>());   // From Kaizo Vakuu
-        pool.Add(RelicOption<VillainyRelicRegent>());   // From Kaizo Vakuu
-        pool.Add(RelicOption<VillainyRelicNecrobinder>()); // From Kaizo Vakuu
-        pool.Add(RelicOption<VillainyRelicDefect>());   // From Kaizo Vakuu
-        pool.Add(RelicOption<VillainyRelicFool>());   // From Kaizo Vakuu
-        return pool;
-        
-    }
-
-    protected List<EventOption> OptionalPool()
-    {
-        List<EventOption> pool = new List<EventOption>();
-        List<EventOption> finalPool = new List<EventOption>();
+        pool.Add(RelicOption<TwinDice>());            // From Kaizo Vakuu
         
         pool.Add(RelicOption<CursedBlade>());           // From Kaizo Vakuu
         pool.Add(RelicOption<UncountablyInfiniteBlades>());     // From Kaizo Vakuu
         pool.Add(RelicOption<BlackestOmen>());          // From Kaizo Vakuu
-        pool.Add(RelicOption<YourEternalRewardRelic>());// From Kaizo Vakuu
-        pool.Add(RelicOption<FunnyHat>());  // From Kaizo Vakuu
-        List<EventOption> mainOptions = this.MainPool().ToList<EventOption>();
-        List<EventOption> villainyOptions = this.VillainyPool().ToList<EventOption>();
-        List<EventOption> validVillainyOptions = new List<EventOption>();
-        
-        foreach (var option in pool)
+        if (Owner.RunState.Players.Count > 1)
         {
-            if (option.Relic != null && Owner != null && ((testThing2Relic)option.Relic).IsValidForRun(Owner.RunState))
-            {
-                finalPool.Add(option);
-            }
-        }
-        foreach (var option in villainyOptions)
-        {
-            if (option.Relic == null || Owner == null || ((testThing2Relic)option.Relic).IsValidForRun(Owner.RunState))
-            {
-                validVillainyOptions.Add(option);
-            }
+            pool.Add(RelicOption<YourEternalRewardRelic>());// From Kaizo Vakuu
         }
         
-        if (validVillainyOptions.Count > 0)
+        pool.Add(RelicOption<FunnyHat>());// From Kaizo Vakuu
+        
+        return pool;
+    }
+    protected EventOption VillainyPool()
+    {
+        List<EventOption> pool = new List<EventOption>();
+    
+        foreach (var player in Owner.RunState.Players)
         {
-            validVillainyOptions.UnstableShuffle(Rng);
-            finalPool.Add(validVillainyOptions[0]);
+            if (player.Character is Ironclad)
+            {
+                pool.Add(RelicOption<VillainyRelicIronclad>()); // From Kaizo Vakuu
+            } else if (player.Character is Silent)
+            {
+                pool.Add(RelicOption<VillainyRelicSilent>());   // From Kaizo Vakuu
+            } else if (player.Character is Regent)
+            {
+                pool.Add(RelicOption<VillainyRelicRegent>());   // From Kaizo Vakuu
+            } else if (player.Character is Necrobinder)
+            {
+                pool.Add(RelicOption<VillainyRelicNecrobinder>()); // From Kaizo Vakuu
+            } else if (player.Character is Defect)
+            {
+                pool.Add(RelicOption<VillainyRelicDefect>());   // From Kaizo Vakuu
+            } else if (player.Character is Fool)
+            {
+                pool.Add(RelicOption<VillainyRelicFool>());   // From Kaizo Vakuu
+            }
         }
-        return finalPool;
+        
+        pool.UnstableShuffle<EventOption>(this.Rng);
+        
+        
+        
+        return pool[0];
+        
     }
 
     public override string? CustomScenePath => "scenes/events/background_scenes/testthingy-vakuuplusone.tscn";

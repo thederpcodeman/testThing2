@@ -25,7 +25,7 @@ namespace testThing2.testThing2Code.Relics;
 public class TwinDice() : testThing2Relic
 {
     public override List<(string, string)> Localization => new PowerLoc(
-        "Twin Dice",
+        "The Twin Dice",
         "Roll the Dice for a [gold]boon[/gold] and a [purple]bane[/purple] each turn. Reroll on doubles.",
         "Roll the Dice for a [gold]boon[/gold] and a [purple]bane[/purple] each turn. Reroll on doubles.");
     
