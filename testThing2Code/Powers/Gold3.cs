@@ -19,23 +19,6 @@ public class Gold3() : testThing2Power
     public override PowerStackType StackType =>
         PowerStackType.Single;
     
-    protected override IEnumerable<IHoverTip> ExtraHoverTips
-    {
-        get
-        {
-            return (IEnumerable<IHoverTip>) new List<IHoverTip>([HoverTipFactory.Static(StaticHoverTip.Block)]);
-        }
-    }
-
-    public override Decimal ModifyBlockMultiplicative(
-        Creature target,
-        Decimal block,
-        ValueProp props,
-        CardModel? cardSource,
-        CardPlay? cardPlay)
-    {
-        return this.Owner != target || !props.IsPoweredCardOrMonsterMoveBlock() ? 1M : 0.70M;
-    }
 
     public override async Task AfterSideTurnEnd(
         PlayerChoiceContext choiceContext,

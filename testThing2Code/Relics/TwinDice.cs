@@ -26,8 +26,8 @@ public class TwinDice() : testThing2Relic
 {
     public override List<(string, string)> Localization => new PowerLoc(
         "Twin Dice",
-        "Roll the Golden Die for a boon and the Cursed Die for a bane each turn.",
-        "Roll the Golden Die for a boon and the Cursed Die for a bane each turn.");
+        "Roll the Dice for a [gold]boon[/gold] and a [purple]bane[/purple] each turn. Reroll on doubles.",
+        "Roll the Dice for a [gold]boon[/gold] and a [purple]bane[/purple] each turn. Reroll on doubles.");
     
     public override RelicRarity Rarity =>
         RelicRarity.Ancient; 

@@ -20,29 +20,7 @@ public class Gold2() : testThing2Power
 
     public override PowerStackType StackType =>
         PowerStackType.Single;
-
-    protected override IEnumerable<DynamicVar> CanonicalVars
-    {
-        get
-        {
-            return (IEnumerable<DynamicVar>) new List<DynamicVar>([new DynamicVar("DamageIncrease", 1.3M)]);
-        }
-    }
-
-    /// <summary>Multiplies damage received by 1.5x.</summary>
-    public override Decimal ModifyDamageMultiplicative(
-        Creature? target,
-        Decimal amount,
-        ValueProp props,
-        Creature? dealer,
-        CardModel? cardSource,
-        CardPlay? cardPlay)
-    {
-        if (target != this.Owner || !props.IsPoweredAttack())
-            return 1M;
-        Decimal amount1 = this.DynamicVars["DamageIncrease"].BaseValue;
-        return amount1;
-    }
+    
     
     public override async Task AfterSideTurnEnd(
         PlayerChoiceContext choiceContext,
